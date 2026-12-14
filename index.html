@@ -32,6 +32,12 @@
       --cat-sponsorship-bg: #CCFBF1;
       --cat-family: #2A9D8F;
       --cat-family-bg: #E8F5F3;
+      --cat-insta: #8338EC;
+      --cat-insta-bg: #F3EAFD;
+      --cat-blog: #16A34A;
+      --cat-blog-bg: #DCFCE7;
+      --cat-ohou: #0284C7;
+      --cat-ohou-bg: #E0F2FE;
       --cat-content: #8338EC;
       --cat-content-bg: #F3EAFD;
       --cat-admin: #3A86FF;
@@ -77,6 +83,9 @@
         --cat-ad-bg: #452F0D;
         --cat-sponsorship-bg: #133A36;
         --cat-family-bg: #1B3330;
+        --cat-insta-bg: #2C1E45;
+        --cat-blog-bg: #143A26;
+        --cat-ohou-bg: #16324A;
         --cat-content-bg: #2C1E45;
         --cat-admin-bg: #1A2845;
 
@@ -381,7 +390,9 @@
     <button class="filter-chip" data-cat="ad" onclick="setCategoryFilter('ad')">📢 광고</button>
     <button class="filter-chip" data-cat="sponsorship" onclick="setCategoryFilter('sponsorship')">🎁 협찬</button>
     <button class="filter-chip" data-cat="family" onclick="setCategoryFilter('family')">👨‍👩‍👧‍👦 가족</button>
-    <button class="filter-chip" data-cat="content" onclick="setCategoryFilter('content')">📱 콘텐츠·나눔</button>
+    <button class="filter-chip" data-cat="insta" onclick="setCategoryFilter('insta')">📱 인스타</button>
+    <button class="filter-chip" data-cat="blog" onclick="setCategoryFilter('blog')">✍️ 블로그</button>
+    <button class="filter-chip" data-cat="ohou" onclick="setCategoryFilter('ohou')">🏠 오늘의집</button>
     <button class="filter-chip" data-cat="admin" onclick="setCategoryFilter('admin')">📌 행정</button>
   </div>
 
@@ -511,7 +522,9 @@
               <option value="ad">📢 광고</option>
               <option value="sponsorship">🎁 협찬</option>
               <option value="family">👨‍👩‍👧‍👦 가족</option>
-              <option value="content">📱 콘텐츠·나눔</option>
+              <option value="insta">📱 인스타</option>
+              <option value="blog">✍️ 블로그</option>
+              <option value="ohou">🏠 오늘의집</option>
               <option value="admin">📌 행정·기타</option>
             </select>
           </div>
@@ -661,8 +674,8 @@
     "id": "blog-rsv",
     "title": "RSV바이러스 네이버 블로그 발행",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "blog",
+    "categoryName": "블로그",
     "status": "closed",
     "statusName": "완료",
     "startDate": "2026-12-10",
@@ -679,8 +692,8 @@
     "id": "ohou-3",
     "title": "오늘의집 3회차 (04_팬트리)",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "ohou",
+    "categoryName": "오늘의집",
     "status": "closed",
     "statusName": "완료",
     "startDate": "2026-12-12",
@@ -751,8 +764,8 @@
     "id": "blog-tongji",
     "title": "2027 취학통지서 블로그 발행",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "blog",
+    "categoryName": "블로그",
     "status": "closed",
     "statusName": "완료",
     "startDate": "2026-12-14",
@@ -769,8 +782,8 @@
     "id": "reel-daiso-9",
     "title": "🎬 릴스: 다이소 놀이템 9선 (연령 무관)",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "confirmed",
     "statusName": "확정",
     "startDate": "2026-12-15",
@@ -787,8 +800,8 @@
     "id": "xmas-doan",
     "title": "크리스마스 놀이도안 8종 무료 나눔",
     "brand": "",
-    "category": "content",
-    "categoryName": "나눔",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "confirmed",
     "statusName": "확정",
     "startDate": "2026-12-16",
@@ -805,8 +818,8 @@
     "id": "ohou-4",
     "title": "오늘의집 4회차 (06_욕실·세면)",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "ohou",
+    "categoryName": "오늘의집",
     "status": "confirmed",
     "statusName": "확정",
     "startDate": "2026-12-15",
@@ -823,8 +836,8 @@
     "id": "ohou-5",
     "title": "오늘의집 5회차 포스팅",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "ohou",
+    "categoryName": "오늘의집",
     "status": "planned",
     "statusName": "예정",
     "startDate": "2026-12-18",
@@ -841,8 +854,8 @@
     "id": "pdf-2-books7",
     "title": "📚 캐러셀: 29개월이 진짜 오래 본 그림책 7권",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-17",
@@ -859,8 +872,8 @@
     "id": "pdf-3-bookshelf",
     "title": "📚 캐러셀: 관심사 따라 바꾼 책장 환경 3가지",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-18",
@@ -877,8 +890,8 @@
     "id": "pdf-11-bedtime-eng",
     "title": "🌙 나눔: 잠자리 생활영어 표현 10개",
     "brand": "",
-    "category": "content",
-    "categoryName": "나눔",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-19",
@@ -895,8 +908,8 @@
     "id": "pdf-6-kitchen",
     "title": "🎬 릴스: 주방 뒤집은 지 4주, 아일랜드 위는요",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-22",
@@ -913,8 +926,8 @@
     "id": "pdf-7-habits3",
     "title": "🎬 릴스: 8살 키워보니 2~3살 때 해두길 잘한 습관 3",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-24",
@@ -931,8 +944,8 @@
     "id": "pdf-9-cafe3",
     "title": "🎬 릴스: 카페에서 꺼내는 가방 속 놀이템 3",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-25",
@@ -949,8 +962,8 @@
     "id": "pdf-5-declutter3",
     "title": "🧺 캐러셀: 살림 서툰 맥시멀리스트의 비우기 기준 3",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-26",
@@ -967,8 +980,8 @@
     "id": "pdf-10-clothes10",
     "title": "🎬 릴스: 옷정리 남은 10%, 29개월 옷 비우는 기준",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-27",
@@ -985,8 +998,8 @@
     "id": "pdf-8-5min-reset",
     "title": "🎬 릴스: 육퇴 후 거실 5분 리셋",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-28",
@@ -1003,8 +1016,8 @@
     "id": "reel-living-room",
     "title": "🎬 릴스: 새 거실서재화 '우리 집 거실은 어떤 공간인가요?'",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-29",
@@ -1021,8 +1034,8 @@
     "id": "donguri-plan",
     "title": "동그리 생활계획표 3탭 무료 나눔",
     "brand": "",
-    "category": "content",
-    "categoryName": "나눔",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "confirmed",
     "statusName": "확정",
     "startDate": "2026-12-19",
@@ -1039,8 +1052,8 @@
     "id": "reel-book-roadmap",
     "title": "📚 릴스+웹앱: 0~3세 책육아 로드맵 '중복구매 방지'",
     "brand": "",
-    "category": "content",
-    "categoryName": "나눔",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-23",
@@ -1057,8 +1070,8 @@
     "id": "reel-bookshelf-tour",
     "title": "📖 릴스: 남매 찐 책육아맘의 책장 털기 (공구X 순수추천)",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "insta",
+    "categoryName": "인스타",
     "status": "planned",
     "statusName": "기획완료",
     "startDate": "2026-12-28",
@@ -1093,8 +1106,8 @@
     "id": "ohou-6",
     "title": "오늘의집 6회차 포스팅",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "ohou",
+    "categoryName": "오늘의집",
     "status": "planned",
     "statusName": "예정",
     "startDate": "2026-12-22",
@@ -1147,8 +1160,8 @@
     "id": "ohou-7",
     "title": "오늘의집 7회차 포스팅",
     "brand": "",
-    "category": "content",
-    "categoryName": "콘텐츠",
+    "category": "ohou",
+    "categoryName": "오늘의집",
     "status": "planned",
     "statusName": "예정",
     "startDate": "2026-12-25",
@@ -1340,6 +1353,132 @@
     "taxApply": false,
     "settlementDue": "",
     "memo": "둘째 2027학년도 입학. 1주일간 신입적응기간 시작."
+  },
+  {
+    "id": "blog-1215",
+    "title": "✍️ 블로그: 독감 입원 준비물 & 보호자 필수템 총정리",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-15",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,528자)·이미지 9장 사전 제작 완료. (화 11:00 일괄 전달 후 예약발행)"
+  },
+  {
+    "id": "blog-1216",
+    "title": "✍️ 블로그: 크리스마스 도안 무료 나눔 (집콕 놀이 8종)",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-16",
+    "endDate": "2026-12-16",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,356자)·이미지 8장 사전 제작 완료. 인스타 도안 나눔과 동시 시너지."
+  },
+  {
+    "id": "blog-1217",
+    "title": "✍️ 블로그: 다이소 놀이템 9선 실사용 후기",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-17",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,334자)·이미지 8장 사전 제작 완료."
+  },
+  {
+    "id": "blog-1218",
+    "title": "✍️ 블로그: 거실 서재화 배치 팁 (8세·29개월 남매)",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-18",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,371자)·이미지 6장 사전 제작 완료."
+  },
+  {
+    "id": "blog-1219",
+    "title": "✍️ 블로그: 어린이집 입소 준비물 체크리스트",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-19",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,608자)·이미지 3장 사전 제작 완료."
+  },
+  {
+    "id": "blog-1220",
+    "title": "✍️ 블로그: 유아 음료 당류 비교 기준 (영양정보표 3단계)",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-20",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,645자)·이미지 4장 사전 제작 완료. 12/20 마이키즈 공구 연계(최저가 워딩 X)."
+  },
+  {
+    "id": "blog-1221",
+    "title": "✍️ 블로그: 겨울방학 하루 생활계획표 (+ 동그리 웹앱)",
+    "brand": "",
+    "category": "blog",
+    "categoryName": "블로그",
+    "status": "confirmed",
+    "statusName": "원고완료",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-21",
+    "time": "10:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "원고(1,542자)·이미지 4장 사전 제작 완료. 동그리 웹앱 3탭 나눔 연계."
   }
 ];
     const STORAGE_KEY = "twoai_calendar_events_v5";
@@ -1367,6 +1506,9 @@
       ad: { name: "📢 광고", color: "var(--cat-ad)", bg: "var(--cat-ad-bg)" },
       sponsorship: { name: "🎁 협찬", color: "var(--cat-sponsorship)", bg: "var(--cat-sponsorship-bg)" },
       family: { name: "👨‍👩‍👧‍👦 가족", color: "var(--cat-family)", bg: "var(--cat-family-bg)" },
+      insta: { name: "📱 인스타", color: "var(--cat-insta)", bg: "var(--cat-insta-bg)" },
+      blog: { name: "✍️ 블로그", color: "var(--cat-blog)", bg: "var(--cat-blog-bg)" },
+      ohou: { name: "🏠 오늘의집", color: "var(--cat-ohou)", bg: "var(--cat-ohou-bg)" },
       content: { name: "📱 콘텐츠", color: "var(--cat-content)", bg: "var(--cat-content-bg)" },
       admin: { name: "📌 행정", color: "var(--cat-admin)", bg: "var(--cat-admin-bg)" }
     };
