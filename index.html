@@ -1537,7 +1537,11 @@
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-          events = JSON.parse(stored);
+          const parsed = JSON.parse(stored);
+          const defaultIds = new Set(DEFAULT_EVENTS.map(d => d.id));
+          const customEvents = parsed.filter(ev => ev && ev.id && !defaultIds.has(ev.id));
+          events = DEFAULT_EVENTS.map(d => ({ ...d })).concat(customEvents);
+          saveEvents();
         } else {
           events = DEFAULT_EVENTS.slice();
           saveEvents();
