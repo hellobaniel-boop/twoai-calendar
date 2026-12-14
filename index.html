@@ -1533,17 +1533,33 @@
       });
     }
 
+    function getDeletedIds() {
+      try {
+        const raw = localStorage.getItem('twoai_deleted_ids_v1');
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (e) { return new Set(); }
+    }
+
+    function addDeletedId(id) {
+      try {
+        const s = getDeletedIds();
+        s.add(id);
+        localStorage.setItem('twoai_deleted_ids_v1', JSON.stringify(Array.from(s)));
+      } catch (e) {}
+    }
+
     function loadEvents() {
       try {
+        const deleted = getDeletedIds();
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
           const defaultIds = new Set(DEFAULT_EVENTS.map(d => d.id));
-          const customEvents = parsed.filter(ev => ev && ev.id && !defaultIds.has(ev.id));
-          events = DEFAULT_EVENTS.map(d => ({ ...d })).concat(customEvents);
+          const customEvents = parsed.filter(ev => ev && ev.id && !defaultIds.has(ev.id) && !deleted.has(ev.id));
+          events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id)).map(d => ({ ...d })).concat(customEvents);
           saveEvents();
         } else {
-          events = DEFAULT_EVENTS.slice();
+          events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id)).map(d => ({ ...d }));
           saveEvents();
         }
       } catch (e) {
@@ -1910,6 +1926,7 @@
           ${ev.memo ? `<div class="event-memo" style="margin-top:4px; font-size:12px;">${escapeHtml(ev.memo)}</div>` : ''}
           <div class="event-card-actions" style="border-top:none; padding-top:2px;">
             <button class="action-btn" onclick="editEvent('${ev.id}')">✏️ 조건·금액 수정</button>
+            <button class="action-btn del" onclick="confirmDeleteEvent('${ev.id}', this)">🗑️ 삭제</button>
           </div>`;
         groups[gKey].appendChild(item);
       });
@@ -1968,6 +1985,7 @@
 
     function confirmDeleteEvent(id, btn) {
       if (btn.dataset.confirm === "true") {
+        addDeletedId(id);
         events = events.filter(e => e.id !== id);
         saveEvents();
         if (currentView === 'split') { renderCalendar(); renderAgenda(); }

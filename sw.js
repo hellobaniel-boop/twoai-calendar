@@ -1,4 +1,4 @@
-const CACHE_NAME = 'twoai-cal-v2';
+const CACHE_NAME = 'twoai-cal-v3';
 const ASSETS = [
   './',
   './index.html',
