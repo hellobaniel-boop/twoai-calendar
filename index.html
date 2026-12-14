@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>투아이맘 캘린더</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#FF7E5F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+    :root {
+      --bg-page: #FBF9F5;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F5F2EB;
+      --text-main: #2C2623;
+      --text-sub: #7A726C;
+      --text-dim: #A8A19B;
+      --border-color: #ECE7DE;
+      --primary: #FF7E5F;
+      --primary-light: #FFF0EB;
+      --accent: #D4A373;
+      --accent-soft: #F9F4EE;
+      
+      --cat-gonggu: #E76F51;
+      --cat-gonggu-bg: #FDEDE8;
+      --cat-family: #2A9D8F;
+      --cat-family-bg: #E8F5F3;
+      --cat-content: #8338EC;
+      --cat-content-bg: #F3EAFD;
+      --cat-admin: #3A86FF;
+      --cat-admin-bg: #EBF2FF;
+      
+      --st-discuss: #D97706;
+      --st-discuss-bg: #FEF3C7;
+      --st-confirm: #2563EB;
+      --st-confirm-bg: #DBEAFE;
+      --st-ongoing: #059669;
+      --st-ongoing-bg: #D1FAE5;
+      --st-closed: #6B7280;
+      --st-closed-bg: #F3F4F6;
+      --st-prep: #7C3AED;
+      --st-prep-bg: #EDE9FE;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(44, 38, 35, 0.05);
+      --shadow-md: 0 4px 12px rgba(44, 38, 35, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #181716;
+        --bg-card: #242220;
+        --bg-card-subtle: #2D2A27;
+        --text-main: #F4F1EA;
+        --text-sub: #A8A19B;
+        --text-dim: #6B6560;
+        --border-color: #383430;
+        --primary: #FF8F73;
+        --primary-light: #382520;
+        --accent: #E2B78D;
+        --accent-soft: #2D2620;
+        
+        --cat-gonggu-bg: #3D221C;
+        --cat-family-bg: #1B3330;
+        --cat-content-bg: #2C1E45;
+        --cat-admin-bg: #1A2845;
+        
+        --st-discuss-bg: #452F0D;
+        --st-confirm-bg: #1E335E;
+        --st-ongoing-bg: #133D2D;
+        --st-closed-bg: #333130;
+        --st-prep-bg: #331C54;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 16px 14px calc(24px + env(safe-area-inset-bottom));
+      line-height: 1.45;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 2px 2px 8px;
+    }
+    .header-title-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .badge-user {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+    }
+    .btn-today {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Main Navigation Tabs */
+    .view-tabs {
+      display: flex;
+      background: var(--bg-card-subtle);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-color);
+    }
+    .view-tab {
+      flex: 1;
+      padding: 8px 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .view-tab.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Category Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
+    }
+    .filter-chip.active {
+      background: var(--text-main);
+      color: var(--bg-card);
+      border-color: var(--text-main);
+    }
+
+    /* Two-pane layout */
+    .main-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: start;
+        gap: 20px;
+      }
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Top: Calendar View */
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .month-label {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .nav-btn-group {
+      display: flex;
+      gap: 4px;
+    }
+    .nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Weekday Headers */
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .calendar-weekdays div:first-child { color: #E76F51; }
+    .calendar-weekdays div:last-child { color: #3A86FF; }
+
+    /* Days Grid */
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .day-cell {
+      min-height: 54px;
+      border-radius: 10px;
+      padding: 4px 2px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.12s;
+      min-width: 0;
+    }
+    .day-cell:hover {
+      background: var(--bg-card-subtle);
+    }
+    .day-cell.other-month {
+      opacity: 0.28;
+    }
+    .day-cell.selected {
+      background: var(--primary-light) !important;
+      border-color: var(--primary) !important;
+    }
+    .day-number {
+      font-size: 12px;
+      font-weight: 600;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 2px;
+    }
+    .day-cell.today .day-number {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .day-cell.sunday .day-number { color: #E76F51; }
+    .day-cell.saturday .day-number { color: #3A86FF; }
+    .day-cell.today.sunday .day-number,
+    .day-cell.today.saturday .day-number { color: #FFFFFF; }
+
+    /* Event Indicators */
+    .day-events {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+      padding: 0 1px;
+      min-width: 0;
+    }
+    .event-bar {
+      font-size: 9px;
+      line-height: 1.15;
+      font-weight: 600;
+      padding: 1.5px 3px;
+      border-radius: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+      width: 100%;
+    }
+    .event-dot-row {
+      display: flex;
+      gap: 2px;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .event-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+    }
+
+    /* Bottom: Selected Date Schedule */
+    .agenda-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .agenda-date-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .agenda-date-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .today-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .btn-add-event {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--text-main);
+      color: var(--bg-card);
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Event Cards */
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .event-card {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .event-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+    .event-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .event-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      user-select: none;
+      border: 1px solid transparent;
+      transition: opacity 0.12s;
+    }
+    .status-badge:hover {
+      opacity: 0.85;
+    }
+    .status-badge:after {
+      content: ' ▾';
+      font-size: 9px;
+      opacity: 0.6;
+    }
+
+    .event-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-top: 1px;
+    }
+    .event-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .event-memo {
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--bg-card);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+    .event-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .action-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .action-btn.del:hover {
+      color: #E76F51;
+      border-color: #E76F51;
+    }
+
+
+    .event-card.completed {
+      opacity: 0.62;
+    }
+    .event-card.completed .event-title {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .check-btn {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .check-btn.checked {
+      background: var(--st-ongoing);
+      border-color: var(--st-ongoing);
+    }
+    .check-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .progress-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--st-ongoing-bg);
+      color: var(--st-ongoing);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-sub);
+    }
+    .empty-icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+    .empty-text {
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    /* Gonggu Board View */
+    .board-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .board-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .board-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .board-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .board-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: var(--bg-card-subtle);
+      color: var(--text-sub);
+    }
+    .board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .board-item {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .board-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .board-item-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .board-item-date {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .board-status-select {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .btn-modal {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      background: var(--bg-card-subtle);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+    }
+    .btn-save {
+      background: var(--text-main);
+      color: var(--bg-card);
+    }
+
+    /* Status Dropdown Menu */
+    .status-picker-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: transparent;
+      z-index: 900;
+      display: none;
+    }
+    .status-picker-overlay.active { display: block; }
+    .status-picker {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: var(--shadow-md);
+      z-index: 910;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 110px;
+    }
+    .status-picker.active { display: flex; }
+    .status-option {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      text-align: left;
+    }
+    .status-option:hover {
+      background: var(--bg-card-subtle);
+    }
+
+    /* Footer Prompt Box */
+    .footer-prompt-box {
+      margin-top: 20px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-prompt-text {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .footer-prompt-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-title-box">
+      <span style="font-size: 20px;">📅</span>
+      <h1 class="header-title">투아이맘 캘린더</h1>
+      <span class="badge-user">@twoai_mom</span>
+    </div>
+    <button class="btn-today" onclick="goToday()">오늘로</button>
+  </header>
+
+  <div class="view-tabs">
+    <button class="view-tab active" id="tab-split" onclick="switchView('split')">📅 반반 캘린더</button>
+    <button class="view-tab" id="tab-gonggu" onclick="switchView('gonggu')">🛒 공구 상태 보드</button>
+    <button class="view-tab" id="tab-all" onclick="switchView('all')">📋 전체 일정</button>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-chip active" data-cat="all" onclick="setCategoryFilter('all')">전체</button>
+    <button class="filter-chip" data-cat="gonggu" onclick="setCategoryFilter('gonggu')">🛒 공구</button>
+    <button class="filter-chip" data-cat="family" onclick="setCategoryFilter('family')">👨‍👩‍👧‍👦 가족</button>
+    <button class="filter-chip" data-cat="content" onclick="setCategoryFilter('content')">📱 콘텐츠·나눔</button>
+    <button class="filter-chip" data-cat="admin" onclick="setCategoryFilter('admin')">📌 행정·기타</button>
+  </div>
+
+  <div id="view-split" class="main-grid">
+    <div class="section-card">
+      <div class="month-nav">
+        <div class="month-label" id="month-label">2026년 12월</div>
+        <div class="nav-btn-group">
+          <button class="nav-btn" onclick="prevMonth()">◀</button>
+          <button class="nav-btn" onclick="nextMonth()">▶</button>
+        </div>
+      </div>
+
+      <div class="calendar-weekdays">
+        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+      </div>
+
+      <div class="calendar-days" id="calendar-days"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="agenda-header">
+        <div class="agenda-date-box">
+          <span style="font-size: 16px;">📌</span>
+          <div class="agenda-date-title" id="agenda-date-title">12월 14일 (월)</div>
+          <span class="today-tag" id="agenda-today-tag" style="display: none;">오늘</span>
+          <span class="progress-pill" id="agenda-progress" style="display: none;">0/0 완료</span>
+        </div>
+        <button class="btn-add-event" onclick="openAddModal()">+ 일정 추가</button>
+      </div>
+
+      <div class="event-list" id="agenda-event-list"></div>
+    </div>
+  </div>
+
+  <div id="view-gonggu" class="board-container" style="display: none;">
+    <div class="board-group">
+      <div class="board-group-header">
+        <div class="board-group-title" style="color: var(--st-ongoing);">🟢 진행중 <span class="board-count" id="count-ongoing">0</span></div>
+      </div>
+      <div class="board-list" id="list-ongoing"></div>
+    </div>
+
+    <div class="board-group">
+      <div class="board-group-header">
+        <div class="board-group-title" style="color: var(--st-confirm);">🔵 확정 <span class="board-count" id="count-confirmed">0</span></div>
+      </div>
+      <div class="board-list" id="list-confirmed"></div>
+    </div>
+
+    <div class="board-group">
+      <div class="board-group-header">
+        <div class="board-group-title" style="color: var(--st-discuss);">🟡 협의중 <span class="board-count" id="count-discussing">0</span></div>
+      </div>
+      <div class="board-list" id="list-discussing"></div>
+    </div>
+
+    <div class="board-group">
+      <div class="board-group-header">
+        <div class="board-group-title" style="color: var(--st-prep);">🟣 예정 <span class="board-count" id="count-planned">0</span></div>
+      </div>
+      <div class="board-list" id="list-planned"></div>
+    </div>
+
+    <div class="board-group">
+      <div class="board-group-header">
+        <div class="board-group-title" style="color: var(--st-closed);">⚪ 마감 · 정산 <span class="board-count" id="count-closed">0</span></div>
+      </div>
+      <div class="board-list" id="list-closed"></div>
+    </div>
+  </div>
+
+  <div id="view-all" class="section-card" style="display: none;">
+    <div class="agenda-header">
+      <div class="agenda-date-title">전체 일정 타임라인</div>
+      <button class="btn-add-event" onclick="openAddModal()">+ 일정 추가</button>
+    </div>
+    <div class="event-list" id="all-event-list"></div>
+  </div>
+
+  <div class="footer-prompt-box">
+    <div class="footer-prompt-text">
+      삼성 캘린더에도 등록된 일정은 갤럭시 위젯으로 상시 볼 수 있어요.
+    </div>
+    <a href="prompt:투아이맘 캘린더에 일정 등록해줘: " class="footer-prompt-btn">
+      💬 옐로에게 일정 부탁하기
+    </a>
+  </div>
+
+  <div class="status-picker-overlay" id="status-picker-overlay" onclick="closeStatusPicker()"></div>
+  <div class="status-picker" id="status-picker">
+    <button class="status-option" onclick="changeStatusFromPicker('ongoing')" style="color: var(--st-ongoing);">🟢 진행중</button>
+    <button class="status-option" onclick="changeStatusFromPicker('confirmed')" style="color: var(--st-confirm);">🔵 확정</button>
+    <button class="status-option" onclick="changeStatusFromPicker('discussing')" style="color: var(--st-discuss);">🟡 협의중</button>
+    <button class="status-option" onclick="changeStatusFromPicker('planned')" style="color: var(--st-prep);">🟣 예정</button>
+    <button class="status-option" onclick="changeStatusFromPicker('closed')" style="color: var(--st-closed);">⚪ 마감·정산</button>
+  </div>
+
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal-content">
+      <div class="modal-title" id="modal-title">일정 추가</div>
+      <form id="event-form" onsubmit="saveEvent(event)">
+        <input type="hidden" id="form-id">
+        <div class="form-group">
+          <label class="form-label">일정 제목 *</label>
+          <input type="text" id="form-title" class="form-input" placeholder="예: 마이키즈 공구, 수영" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">분류</label>
+            <select id="form-category" class="form-select">
+              <option value="gonggu">🛒 공구</option>
+              <option value="family">👨‍👩‍👧‍👦 가족</option>
+              <option value="content">📱 콘텐츠·나눔</option>
+              <option value="admin">📌 행정·기타</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">상태</label>
+            <select id="form-status" class="form-select">
+              <option value="confirmed">🔵 확정</option>
+              <option value="ongoing">🟢 진행중</option>
+              <option value="discussing">🟡 협의중</option>
+              <option value="planned">🟣 예정</option>
+              <option value="closed">⚪ 마감·정산</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">시작 날짜 *</label>
+            <input type="date" id="form-start-date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">종료 날짜 (선택)</label>
+            <input type="date" id="form-end-date" class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">시간 / 구분</label>
+          <input type="text" id="form-time" class="form-input" placeholder="예: 종일, 15:00, 11:00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">메모 / 특이사항</label>
+          <textarea id="form-memo" class="form-textarea" rows="3" placeholder="옵션, 조건, 준비물 등"></textarea>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn-modal btn-cancel" onclick="closeModal()">취소</button>
+          <button type="submit" class="btn-modal btn-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_EVENTS = [
+  {
+    "id": "caillou-2",
+    "title": "까이유 2차 공구",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "closed",
+    "statusName": "마감·정산",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-06",
+    "time": "종일",
+    "memo": "전20종 / 12/6 자정 종료. 마감 후 구매완료 인증자 가이드 웹앱 전달 완료."
+  },
+  {
+    "id": "bebe-2",
+    "title": "베베추피 2차 공구",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "closed",
+    "statusName": "마감·정산",
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-13",
+    "time": "종일",
+    "memo": "공구가 183,750원(무배·전23종). 12/13 자정 마감. 구매완료 3종 키트 발송 및 포토리뷰 추첨 진행중."
+  },
+  {
+    "id": "child1-hospital",
+    "title": "첫째 A형 독감 입원 간호",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "ongoing",
+    "statusName": "진행중",
+    "startDate": "2026-12-13",
+    "endDate": "2026-12-16",
+    "time": "종일",
+    "memo": "첫째 고열 지속 후 A형 독감 확진 입원. 해열 후 24시간 정상 체온 확인 필요."
+  },
+  {
+    "id": "dasan-dolsim",
+    "title": "초등 겨울방학 틈새돌봄 신청 시작",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "ongoing",
+    "statusName": "진행중",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-14",
+    "time": "09:00",
+    "memo": "전국 2,078곳 신청 접수 시작(무료~주 1만원). 다함께돌봄센터·지역아동센터."
+  },
+  {
+    "id": "blog-tongji",
+    "title": "2027 취학통지서 블로그 발행",
+    "category": "content",
+    "categoryName": "콘텐츠",
+    "status": "closed",
+    "statusName": "완료",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-14",
+    "time": "09:51",
+    "memo": "사립초 진학 실화 + 교복·자화상 사진 포함 네이버 블로그 발행 완료."
+  },
+  {
+    "id": "xmas-doan",
+    "title": "크리스마스 놀이도안 8종 무료 나눔",
+    "category": "content",
+    "categoryName": "나눔",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-15",
+    "time": "종일",
+    "memo": "인스타 캐러셀 4:5 안내 이미지 4장 + 자동 DM 문구 준비 완료 (첫째 회복 맞춰 업로드)."
+  },
+  {
+    "id": "ohou-4",
+    "title": "오늘의집 4회차 (06_욕실·세면)",
+    "category": "content",
+    "categoryName": "콘텐츠",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-15",
+    "time": "15:00",
+    "memo": "화·금 15:00 정기 포스팅. 욕실·세면 사진 600px 준비 완료."
+  },
+  {
+    "id": "ohou-5",
+    "title": "오늘의집 5회차 포스팅",
+    "category": "content",
+    "categoryName": "콘텐츠",
+    "status": "planned",
+    "statusName": "예정",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-18",
+    "time": "15:00",
+    "memo": "금요일 15:00 정기 포스팅."
+  },
+  {
+    "id": "donguri-plan",
+    "title": "동그리 생활계획표 3탭 무료 나눔",
+    "category": "content",
+    "categoryName": "나눔",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-20",
+    "time": "종일",
+    "memo": "하루 계획표·학교 시간표·주간 계획표 3탭 웹앱 배포 완료본. 인스타 나눔 릴스/피드."
+  },
+  {
+    "id": "maikids-dec",
+    "title": "마이키즈 단종 전 공구",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-31",
+    "time": "종일",
+    "memo": "바나나맛·블루베리맛 추가 생산 없이 재고 소진 시 단종. 크리스마스 전 12/21~23 집중 출고 확인."
+  },
+  {
+    "id": "ohou-6",
+    "title": "오늘의집 6회차 포스팅",
+    "category": "content",
+    "categoryName": "콘텐츠",
+    "status": "planned",
+    "statusName": "예정",
+    "startDate": "2026-12-22",
+    "endDate": "2026-12-22",
+    "time": "15:00",
+    "memo": "화요일 15:00 정기 포스팅."
+  },
+  {
+    "id": "xmas-eve",
+    "title": "크리스마스 이브 🎄",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-24",
+    "time": "종일",
+    "memo": "가족 크리스마스 이브."
+  },
+  {
+    "id": "xmas-day",
+    "title": "크리스마스 🎅",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-25",
+    "time": "종일",
+    "memo": "성탄절 공휴일."
+  },
+  {
+    "id": "ohou-7",
+    "title": "오늘의집 7회차 포스팅",
+    "category": "content",
+    "categoryName": "콘텐츠",
+    "status": "planned",
+    "statusName": "예정",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-25",
+    "time": "15:00",
+    "memo": "금요일 15:00 정기 포스팅."
+  },
+  {
+    "id": "postpone-school",
+    "title": "초등 입학연기 신청 마감",
+    "category": "admin",
+    "categoryName": "행정",
+    "status": "planned",
+    "statusName": "예정",
+    "startDate": "2026-12-31",
+    "endDate": "2026-12-31",
+    "time": "18:00",
+    "memo": "행정복지센터 방문 신청 (올해부터 아이 동반 원칙)."
+  },
+  {
+    "id": "tori-wood-1",
+    "title": "토리 노르웨이숲 탈취제 1차",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2027-01-04",
+    "endDate": "2027-01-08",
+    "time": "종일",
+    "memo": "토리 1차 공구 일정 확정. 2027.01.04(월)~01.08(금)."
+  },
+  {
+    "id": "dasan-submit",
+    "title": "시립다산 어린이집 입학원서·서류 제출",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "confirmed",
+    "statusName": "필수마감",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "time": "종일",
+    "memo": "미제출 시 입소 취소 가능성. 입학원서 작성 및 입소증빙서류(주민등록등본 등) 제출."
+  },
+  {
+    "id": "block-1",
+    "title": "마인크레프트 자석블럭 1차",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "planned",
+    "statusName": "예정",
+    "startDate": "2027-01-11",
+    "endDate": "2027-01-15",
+    "time": "종일",
+    "memo": "12월 취소 후 1월 중순으로 연기된 일정 (예상: 1/11~15)."
+  },
+      {
+      "id": "doraji-1",
+      "title": "(샐러드보울) 갈아만든 배도라지 1차",
+      "category": "gonggu",
+      "categoryName": "공구",
+      "status": "confirmed",
+      "statusName": "확정",
+      "startDate": "2027-01-19",
+      "endDate": "2027-01-21",
+      "time": "10:00 오픈",
+      "memo": "수수료 20% · 1박스 24,800원 / 2박스 44,800원(무배·주력) / 4박스 84,800원(무배)
+이벤트: 선착순 5명 본품 1박스 + 구매인증 5명 ABC주스 세트
+배송: 평일 13시 이전 당일 출고 / 연출컷·숏폼 원본 제공"
+    },
+  {
+    "id": "caillou-3",
+    "title": "까이유 3차 재공구",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "discussing",
+    "statusName": "협의중",
+    "startDate": "2027-01-26",
+    "endDate": "2027-01-30",
+    "time": "종일",
+    "memo": "1월 말 재공구 추천 후보 (1/26~30)."
+  },
+  {
+    "id": "seol-holiday",
+    "title": "설날 연휴 🧧",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2027-02-06",
+    "endDate": "2027-02-09",
+    "time": "종일",
+    "memo": "2027년 설 연휴 (2/6 토 ~ 2/9 화 대체공휴일). 택배 마감 기간."
+  },
+  {
+    "id": "tori-diffuser",
+    "title": "토리 방향제 2월 단독 공구",
+    "category": "gonggu",
+    "categoryName": "공구",
+    "status": "discussing",
+    "statusName": "협의중",
+    "startDate": "2027-02-15",
+    "endDate": "2027-02-19",
+    "time": "종일",
+    "memo": "토리 매니저 단독 진행 조율 제안. 설 연휴 직후 2/15(월)~19(금) 제안 회신 상태."
+  },
+  {
+    "id": "dasan-ot",
+    "title": "시립다산 어린이집 오리엔테이션",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2027-02-20",
+    "endDate": "2027-02-20",
+    "time": "11:00",
+    "memo": "2027년 2월 20일(토) 오전 11시 오리엔테이션."
+  },
+  {
+    "id": "dasan-entrance",
+    "title": "시립다산 어린이집 입학 & 적응기간",
+    "category": "family",
+    "categoryName": "가족",
+    "status": "confirmed",
+    "statusName": "확정",
+    "startDate": "2027-03-02",
+    "endDate": "2027-03-05",
+    "time": "종일",
+    "memo": "둘째 2027학년도 입학. 1주일간 신입적응기간 시작."
+  }
+];
+
+    const STORAGE_KEY = "twoai_calendar_events_v4";
+
+    let events = [];
+    let currentDate = new Date(2026, 11, 14);
+    let selectedDateStr = "2026-12-14";
+    let currentCategoryFilter = "all";
+    let currentView = "split";
+    let activeStatusTargetId = null;
+
+    const STATUS_MAP = {
+      ongoing: { name: "진행중", color: "var(--st-ongoing)", bg: "var(--st-ongoing-bg)" },
+      confirmed: { name: "확정", color: "var(--st-confirm)", bg: "var(--st-confirm-bg)" },
+      discussing: { name: "협의중", color: "var(--st-discuss)", bg: "var(--st-discuss-bg)" },
+      planned: { name: "예정", color: "var(--st-prep)", bg: "var(--st-prep-bg)" },
+      closed: { name: "마감·정산", color: "var(--st-closed)", bg: "var(--st-closed-bg)" }
+    };
+
+    const CAT_MAP = {
+      gonggu: { name: "공구", color: "var(--cat-gonggu)", bg: "var(--cat-gonggu-bg)" },
+      family: { name: "가족", color: "var(--cat-family)", bg: "var(--cat-family-bg)" },
+      content: { name: "콘텐츠", color: "var(--cat-content)", bg: "var(--cat-content-bg)" },
+      admin: { name: "행정", color: "var(--cat-admin)", bg: "var(--cat-admin-bg)" }
+    };
+
+    function loadEvents() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          events = JSON.parse(stored);
+        } else {
+          events = DEFAULT_EVENTS.slice();
+          saveEvents();
+        }
+      } catch (e) {
+        events = DEFAULT_EVENTS.slice();
+      }
+    }
+
+    function saveEvents() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+      } catch (e) {}
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.view-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + view).classList.add('active');
+
+      document.getElementById('view-split').style.display = view === 'split' ? '' : 'none';
+      document.getElementById('view-gonggu').style.display = view === 'gonggu' ? 'flex' : 'none';
+      document.getElementById('view-all').style.display = view === 'all' ? 'block' : 'none';
+
+      if (view === 'split') {
+        renderCalendar();
+        renderAgenda();
+      } else if (view === 'gonggu') {
+        renderGongguBoard();
+      } else if (view === 'all') {
+        renderAllTimeline();
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(el => {
+        el.classList.toggle('active', el.dataset.cat === cat);
+      });
+      if (currentView === 'split') {
+        renderCalendar();
+        renderAgenda();
+      } else if (currentView === 'all') {
+        renderAllTimeline();
+      }
+    }
+
+    function formatDate(y, m, d) {
+      const mm = String(m + 1).padStart(2, '0');
+      const dd = String(d).padStart(2, '0');
+      return `${y}-${mm}-${dd}`;
+    }
+
+    function parseDate(str) {
+      if (!str) return null;
+      const parts = str.split('-');
+      return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    }
+
+    function isEventOnDate(ev, dateStr) {
+      const target = parseDate(dateStr);
+      const start = parseDate(ev.startDate);
+      const end = ev.endDate ? parseDate(ev.endDate) : start;
+      return target >= start && target <= end;
+    }
+
+    function goToday() {
+      currentDate = new Date(2026, 11, 14);
+      selectedDateStr = "2026-12-14";
+      renderCalendar();
+      renderAgenda();
+    }
+
+    function prevMonth() {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    }
+
+    function nextMonth() {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      document.getElementById('month-label').textContent = `${year}년 ${month + 1}월`;
+
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const lastDay = new Date(year, month + 1, 0).getDate();
+      const prevLastDay = new Date(year, month, 0).getDate();
+
+      const daysContainer = document.getElementById('calendar-days');
+      daysContainer.innerHTML = '';
+
+      for (let i = firstDayIndex - 1; i >= 0; i--) {
+        const d = prevLastDay - i;
+        const cellDateStr = formatDate(month === 0 ? year - 1 : year, month === 0 ? 11 : month - 1, d);
+        daysContainer.appendChild(createDayCell(d, cellDateStr, true));
+      }
+
+      for (let d = 1; d <= lastDay; d++) {
+        const cellDateStr = formatDate(year, month, d);
+        daysContainer.appendChild(createDayCell(d, cellDateStr, false));
+      }
+
+      const totalCells = daysContainer.children.length;
+      const remaining = (7 - (totalCells % 7)) % 7;
+      for (let d = 1; d <= remaining; d++) {
+        const cellDateStr = formatDate(month === 11 ? year + 1 : year, month === 11 ? 0 : month + 1, d);
+        daysContainer.appendChild(createDayCell(d, cellDateStr, true));
+      }
+    }
+
+    function createDayCell(dayNum, dateStr, isOtherMonth) {
+      const cell = document.createElement('div');
+      cell.className = 'day-cell';
+      if (isOtherMonth) cell.classList.add('other-month');
+
+      const dt = parseDate(dateStr);
+      const dayOfWeek = dt.getDay();
+      if (dayOfWeek === 0) cell.classList.add('sunday');
+      if (dayOfWeek === 6) cell.classList.add('saturday');
+
+      if (dateStr === "2026-12-14") cell.classList.add('today');
+      if (dateStr === selectedDateStr) cell.classList.add('selected');
+
+      cell.onclick = () => {
+        selectedDateStr = dateStr;
+        document.querySelectorAll('.day-cell').forEach(c => c.classList.remove('selected'));
+        cell.classList.add('selected');
+        renderAgenda();
+      };
+
+      const numDiv = document.createElement('div');
+      numDiv.className = 'day-number';
+      numDiv.textContent = dayNum;
+      cell.appendChild(numDiv);
+
+      const matchingEvents = events.filter(ev => {
+        if (currentCategoryFilter !== 'all' && ev.category !== currentCategoryFilter) return false;
+        return isEventOnDate(ev, dateStr);
+      });
+
+      if (matchingEvents.length > 0) {
+        const eventsBox = document.createElement('div');
+        eventsBox.className = 'day-events';
+
+        const topEv = matchingEvents[0];
+        const bar = document.createElement('div');
+        bar.className = 'event-bar';
+        const catInfo = CAT_MAP[topEv.category] || { bg: '#EEE', color: '#333' };
+        bar.style.backgroundColor = catInfo.bg;
+        bar.style.color = catInfo.color;
+        bar.textContent = topEv.title;
+        eventsBox.appendChild(bar);
+
+        if (matchingEvents.length > 1) {
+          const dotRow = document.createElement('div');
+          dotRow.className = 'event-dot-row';
+          matchingEvents.slice(1, 4).forEach(ev => {
+            const dot = document.createElement('div');
+            dot.className = 'event-dot';
+            dot.style.backgroundColor = (CAT_MAP[ev.category] || {}).color || '#888';
+            dotRow.appendChild(dot);
+          });
+          eventsBox.appendChild(dotRow);
+        }
+
+        cell.appendChild(eventsBox);
+      }
+
+      return cell;
+    }
+
+    function renderAgenda() {
+      const dt = parseDate(selectedDateStr);
+      const weekNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const month = dt.getMonth() + 1;
+      const day = dt.getDate();
+      const weekName = weekNames[dt.getDay()];
+
+      document.getElementById('agenda-date-title').textContent = `${month}월 ${day}일 (${weekName})`;
+      document.getElementById('agenda-today-tag').style.display = selectedDateStr === "2026-12-14" ? 'inline-block' : 'none';
+
+      const matchingEvents = events.filter(ev => {
+        if (currentCategoryFilter !== 'all' && ev.category !== currentCategoryFilter) return false;
+        return isEventOnDate(ev, selectedDateStr);
+      });
+
+      const listContainer = document.getElementById('agenda-event-list');
+      listContainer.innerHTML = '';
+
+      const progressEl = document.getElementById('agenda-progress');
+      if (matchingEvents.length === 0) {
+        progressEl.style.display = 'none';
+        listContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🌱</div>
+            <div class="empty-text">선택한 날에는 등록된 일정이 없어요.</div>
+            <button class="action-btn" onclick="openAddModal()">+ 이 날짜에 일정 추가하기</button>
+          </div>
+        `;
+        return;
+      }
+
+      const doneCount = matchingEvents.filter(ev => isCompletedOnDate(ev, selectedDateStr)).length;
+      progressEl.textContent = `${doneCount}/${matchingEvents.length} 완료`;
+      progressEl.style.display = 'inline-block';
+
+      matchingEvents.forEach(ev => {
+        listContainer.appendChild(createEventCard(ev, selectedDateStr));
+      });
+    }
+
+    function isCompletedOnDate(ev, dateStr) {
+      if (dateStr && ev.completedDates && Array.isArray(ev.completedDates)) {
+        return ev.completedDates.includes(dateStr);
+      }
+      return !!ev.completed;
+    }
+
+    function toggleCheckEvent(id, dateStr) {
+      const ev = events.find(e => e.id === id);
+      if (!ev) return;
+      if (dateStr) {
+        if (!Array.isArray(ev.completedDates)) ev.completedDates = [];
+        const idx = ev.completedDates.indexOf(dateStr);
+        if (idx >= 0) {
+          ev.completedDates.splice(idx, 1);
+        } else {
+          ev.completedDates.push(dateStr);
+        }
+        if (!ev.endDate || ev.endDate === ev.startDate) {
+          ev.completed = ev.completedDates.includes(dateStr);
+        }
+      } else {
+        ev.completed = !ev.completed;
+      }
+      saveEvents();
+      if (currentView === 'split') {
+        renderAgenda();
+        renderCalendar();
+      } else if (currentView === 'all') {
+        renderAllTimeline();
+      }
+    }
+
+    function createEventCard(ev, dateStr) {
+      const card = document.createElement('div');
+      const isDone = isCompletedOnDate(ev, dateStr || ev.startDate);
+      card.className = 'event-card' + (isDone ? ' completed' : '');
+
+      const cat = CAT_MAP[ev.category] || { name: ev.categoryName || '기타', color: '#666', bg: '#EEE' };
+      const st = STATUS_MAP[ev.status] || { name: ev.statusName || '상태', color: '#666', bg: '#EEE' };
+
+      const isMultiDay = ev.endDate && ev.endDate !== ev.startDate;
+      const dateText = isMultiDay ? `${ev.startDate.slice(5)} ~ ${ev.endDate.slice(5)}` : `${ev.startDate.slice(5)}`;
+      const timeText = ev.time ? ` · ${ev.time}` : '';
+      const targetDate = dateStr || ev.startDate;
+
+      card.innerHTML = `
+        <div class="event-card-top">
+          <div class="event-badges">
+            <span class="cat-badge" style="background:${cat.bg}; color:${cat.color};">${cat.name}</span>
+            <span class="status-badge" style="background:${st.bg}; color:${st.color};" onclick="openStatusPicker(event, '${ev.id}')">${st.name}</span>
+          </div>
+          <div class="event-meta">${dateText}${timeText}</div>
+        </div>
+        <div class="check-row">
+          <button type="button" class="check-btn ${isDone ? 'checked' : ''}" onclick="toggleCheckEvent('${ev.id}', '${targetDate}')" aria-label="완료 체크">${isDone ? '✓' : ''}</button>
+          <div class="check-body">
+            <div class="event-title">${escapeHtml(ev.title)}</div>
+          </div>
+        </div>
+        ${ev.memo ? `<div class="event-memo">${escapeHtml(ev.memo)}</div>` : ''}
+        <div class="event-card-actions">
+          <button class="action-btn" onclick="editEvent('${ev.id}')">✏️ 수정</button>
+          <button class="action-btn del" onclick="confirmDeleteEvent('${ev.id}', this)">🗑️ 삭제</button>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderGongguBoard() {
+      const gongguEvents = events.filter(ev => ev.category === 'gonggu');
+
+      const groups = {
+        ongoing: document.getElementById('list-ongoing'),
+        confirmed: document.getElementById('list-confirmed'),
+        discussing: document.getElementById('list-discussing'),
+        planned: document.getElementById('list-planned'),
+        closed: document.getElementById('list-closed')
+      };
+
+      const counts = { ongoing: 0, confirmed: 0, discussing: 0, planned: 0, closed: 0 };
+
+      Object.values(groups).forEach(el => el.innerHTML = '');
+
+      gongguEvents.forEach(ev => {
+        const stKey = groups[ev.status] ? ev.status : 'discussing';
+        counts[stKey]++;
+
+        const isMultiDay = ev.endDate && ev.endDate !== ev.startDate;
+        const dateText = isMultiDay ? `${ev.startDate} ~ ${ev.endDate}` : ev.startDate;
+
+        const item = document.createElement('div');
+        item.className = 'board-item';
+        item.innerHTML = `
+          <div class="board-item-top">
+            <div class="board-item-title">${escapeHtml(ev.title)}</div>
+            <select class="board-status-select" onchange="updateEventStatus('${ev.id}', this.value)">
+              <option value="ongoing" ${ev.status === 'ongoing' ? 'selected' : ''}>🟢 진행중</option>
+              <option value="confirmed" ${ev.status === 'confirmed' ? 'selected' : ''}>🔵 확정</option>
+              <option value="discussing" ${ev.status === 'discussing' ? 'selected' : ''}>🟡 협의중</option>
+              <option value="planned" ${ev.status === 'planned' ? 'selected' : ''}>🟣 예정</option>
+              <option value="closed" ${ev.status === 'closed' ? 'selected' : ''}>⚪ 마감·정산</option>
+            </select>
+          </div>
+          <div class="board-item-date">📅 ${dateText}</div>
+          ${ev.memo ? `<div class="event-memo" style="margin-top:4px; font-size:12px;">${escapeHtml(ev.memo)}</div>` : ''}
+        `;
+        groups[stKey].appendChild(item);
+      });
+
+      document.getElementById('count-ongoing').textContent = counts.ongoing;
+      document.getElementById('count-confirmed').textContent = counts.confirmed;
+      document.getElementById('count-discussing').textContent = counts.discussing;
+      document.getElementById('count-planned').textContent = counts.planned;
+      document.getElementById('count-closed').textContent = counts.closed;
+
+      Object.keys(groups).forEach(key => {
+        if (counts[key] === 0) {
+          groups[key].innerHTML = `<div style="font-size:12px; color:var(--text-dim); padding:6px 0;">해당 상태의 공구가 없어요.</div>`;
+        }
+      });
+    }
+
+    function renderAllTimeline() {
+      const container = document.getElementById('all-event-list');
+      container.innerHTML = '';
+
+      const filtered = events.filter(ev => {
+        if (currentCategoryFilter !== 'all' && ev.category !== currentCategoryFilter) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => a.startDate.localeCompare(b.startDate));
+      filtered.forEach(ev => container.appendChild(createEventCard(ev)));
+    }
+
+    function openStatusPicker(e, eventId) {
+      e.stopPropagation();
+      activeStatusTargetId = eventId;
+      const overlay = document.getElementById('status-picker-overlay');
+      const picker = document.getElementById('status-picker');
+
+      const rect = e.target.getBoundingClientRect();
+      picker.style.top = `${rect.bottom + window.scrollY + 4}px`;
+      picker.style.left = `${Math.min(rect.left, window.innerWidth - 120)}px`;
+
+      overlay.classList.add('active');
+      picker.classList.add('active');
+    }
+
+    function closeStatusPicker() {
+      document.getElementById('status-picker-overlay').classList.remove('active');
+      document.getElementById('status-picker').classList.remove('active');
+      activeStatusTargetId = null;
+    }
+
+    function changeStatusFromPicker(newStatus) {
+      if (!activeStatusTargetId) return;
+      updateEventStatus(activeStatusTargetId, newStatus);
+      closeStatusPicker();
+    }
+
+    function updateEventStatus(id, newStatus) {
+      const ev = events.find(e => e.id === id);
+      if (ev) {
+        ev.status = newStatus;
+        ev.statusName = (STATUS_MAP[newStatus] || {}).name || newStatus;
+        saveEvents();
+        if (currentView === 'split') {
+          renderAgenda();
+          renderCalendar();
+        } else if (currentView === 'gonggu') {
+          renderGongguBoard();
+        } else {
+          renderAllTimeline();
+        }
+      }
+    }
+
+    function confirmDeleteEvent(id, btn) {
+      if (btn.dataset.confirm === "true") {
+        events = events.filter(e => e.id !== id);
+        saveEvents();
+        if (currentView === 'split') {
+          renderCalendar();
+          renderAgenda();
+        } else if (currentView === 'gonggu') {
+          renderGongguBoard();
+        } else {
+          renderAllTimeline();
+        }
+      } else {
+        btn.dataset.confirm = "true";
+        btn.textContent = "정말 삭제?";
+        btn.style.color = "#E76F51";
+        setTimeout(() => {
+          btn.dataset.confirm = "false";
+          btn.textContent = "🗑️ 삭제";
+          btn.style.color = "";
+        }, 3000);
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('modal-title').textContent = "일정 추가";
+      document.getElementById('form-id').value = "";
+      document.getElementById('form-title').value = "";
+      document.getElementById('form-category').value = currentCategoryFilter !== 'all' ? currentCategoryFilter : "gonggu";
+      document.getElementById('form-status').value = "confirmed";
+      document.getElementById('form-start-date').value = selectedDateStr;
+      document.getElementById('form-end-date').value = "";
+      document.getElementById('form-time').value = "종일";
+      document.getElementById('form-memo').value = "";
+      document.getElementById('event-modal').classList.add('active');
+    }
+
+    function editEvent(id) {
+      const ev = events.find(e => e.id === id);
+      if (!ev) return;
+      document.getElementById('modal-title').textContent = "일정 수정";
+      document.getElementById('form-id').value = ev.id;
+      document.getElementById('form-title').value = ev.title;
+      document.getElementById('form-category').value = ev.category || "gonggu";
+      document.getElementById('form-status').value = ev.status || "confirmed";
+      document.getElementById('form-start-date').value = ev.startDate;
+      document.getElementById('form-end-date').value = ev.endDate || "";
+      document.getElementById('form-time').value = ev.time || "";
+      document.getElementById('form-memo').value = ev.memo || "";
+      document.getElementById('event-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('event-modal').classList.remove('active');
+    }
+
+    function saveEvent(e) {
+      e.preventDefault();
+      const id = document.getElementById('form-id').value || 'ev_' + Date.now();
+      const title = document.getElementById('form-title').value.trim();
+      const category = document.getElementById('form-category').value;
+      const status = document.getElementById('form-status').value;
+      const startDate = document.getElementById('form-start-date').value;
+      const endDate = document.getElementById('form-end-date').value || startDate;
+      const time = document.getElementById('form-time').value.trim();
+      const memo = document.getElementById('form-memo').value.trim();
+
+      const existingIndex = events.findIndex(ev => ev.id === id);
+      const evData = {
+        id,
+        title,
+        category,
+        categoryName: (CAT_MAP[category] || {}).name || '기타',
+        status,
+        statusName: (STATUS_MAP[status] || {}).name || status,
+        startDate,
+        endDate,
+        time,
+        memo
+      };
+
+      if (existingIndex >= 0) {
+        events[existingIndex] = evData;
+      } else {
+        events.push(evData);
+      }
+
+      saveEvents();
+      closeModal();
+
+      if (currentView === 'split') {
+        renderCalendar();
+        renderAgenda();
+      } else if (currentView === 'gonggu') {
+        renderGongguBoard();
+      } else {
+        renderAllTimeline();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+    loadEvents();
+    renderCalendar();
+    renderAgenda();
+  </script>
+</body>
+</html>
