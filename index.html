@@ -38,6 +38,8 @@
       --cat-blog-bg: #DCFCE7;
       --cat-ohou: #0284C7;
       --cat-ohou-bg: #E0F2FE;
+      --cat-story: #DB2777;
+      --cat-story-bg: #FCE7F3;
       --cat-content: #8338EC;
       --cat-content-bg: #F3EAFD;
       --cat-admin: #3A86FF;
@@ -86,6 +88,7 @@
         --cat-insta-bg: #2C1E45;
         --cat-blog-bg: #143A26;
         --cat-ohou-bg: #16324A;
+        --cat-story-bg: #451A33;
         --cat-content-bg: #2C1E45;
         --cat-admin-bg: #1A2845;
 
@@ -127,12 +130,15 @@
     }
 
     .view-tabs {
-      display: flex; background: var(--bg-card-subtle); border-radius: 12px; padding: 3px;
+      display: flex; flex-wrap: wrap; gap: 3px; background: var(--bg-card-subtle); border-radius: 12px; padding: 3px;
       margin-bottom: 14px; border: 1px solid var(--border-color);
     }
     .view-tab {
-      flex: 1; padding: 8px 6px; border: none; background: transparent; color: var(--text-sub);
+      flex: 1 1 calc(50% - 3px); padding: 8px 6px; border: none; background: transparent; color: var(--text-sub);
       font-size: 13px; font-weight: 600; border-radius: 9px; cursor: pointer; text-align: center;
+    }
+    @media (min-width: 560px) {
+      .view-tab { flex: 1 1 0; }
     }
     .view-tab.active {
       background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow-sm);
@@ -365,6 +371,50 @@
       font-size: 12px; font-weight: 700; color: var(--primary); text-decoration: none;
       padding: 4px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-color);
     }
+
+    /* 🚀 1만 달성 루틴 */
+    .plan-hero {
+      background: linear-gradient(135deg, #1E3D2E 0%, #2F5A46 100%);
+      color: #FCF6E8; border-radius: var(--radius-lg); padding: 16px 18px; margin-bottom: 12px;
+    }
+    .plan-hero-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .plan-hero-sub { font-size: 12px; opacity: 0.86; margin-top: 4px; font-weight: 600; }
+    .plan-card { margin-bottom: 12px; }
+    .plan-card-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .plan-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--bg-card-subtle); color: var(--text-sub); border: 1px solid var(--border-color); }
+    .ratio-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ratio-pill { border-radius: 10px; padding: 9px 8px; text-align: center; border: 1px solid var(--border-color); background: var(--bg-card-subtle); }
+    .ratio-pill b { display: block; font-size: 14px; font-weight: 800; }
+    .ratio-pill span { display: block; font-size: 10px; color: var(--text-sub); margin-top: 2px; line-height: 1.3; }
+    .ratio-pill.reel b { color: var(--cat-insta); }
+    .ratio-pill.carousel b { color: var(--cat-blog); }
+    .ratio-pill.daily b { color: var(--cat-ad); }
+    .plan-note { font-size: 11.5px; color: var(--text-sub); margin-top: 8px; line-height: 1.45; }
+    .plan-week { margin-top: 10px; border-top: 1px dashed var(--border-color); padding-top: 10px; }
+    .plan-week-title { font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+    .week-slot-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
+    .week-slot-row.today .week-slot-day { color: var(--primary); }
+    .week-slot-day { flex: 0 0 44px; font-size: 11px; font-weight: 700; color: var(--text-sub); padding-top: 1px; }
+    .week-slot-events { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .week-slot-title { font-size: 12px; font-weight: 600; line-height: 1.35; }
+    .week-slot-title.guide { color: var(--text-sub); font-weight: 500; }
+    .week-slot-empty { font-size: 11px; color: var(--text-dim); }
+    .story-rule-list, .milestone-list { display: flex; flex-direction: column; gap: 8px; }
+    .story-rule, .milestone { display: flex; gap: 8px; align-items: flex-start; }
+    .story-day { flex: 0 0 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; }
+    .story-day.tue { background: var(--cat-ad); }
+    .story-day.thu { background: var(--cat-blog); }
+    .story-day.sat { background: var(--cat-insta); }
+    .story-rule b, .milestone b { font-size: 13px; font-weight: 700; }
+    .story-rule p, .milestone p { font-size: 11.5px; color: var(--text-sub); line-height: 1.45; margin-top: 2px; }
+    .mini-timeline { display: flex; flex-direction: column; gap: 6px; }
+    .mini-tl-item { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 600; }
+    .mini-tl-date { flex: 0 0 66px; font-size: 11px; font-weight: 700; color: var(--primary); }
+    .ms-tag { flex: 0 0 66px; font-size: 10.5px; font-weight: 800; color: var(--primary); background: var(--primary-light); border-radius: 8px; padding: 3px 4px; text-align: center; white-space: nowrap; }
+    .story-week-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+    .story-week-date { flex: 0 0 54px; font-size: 11px; font-weight: 700; color: var(--text-sub); }
+    .story-week-title { flex: 1; font-size: 12.5px; font-weight: 600; min-width: 0; }
+    .story-week-title.done { text-decoration: line-through; color: var(--text-sub); }
   </style>
 </head>
 <body>
@@ -382,6 +432,7 @@
     <button class="view-tab active" id="tab-split" onclick="switchView('split')">📅 반반 캘린더</button>
     <button class="view-tab" id="tab-collab" onclick="switchView('collab')">💼 공구·협업 정산</button>
     <button class="view-tab" id="tab-all" onclick="switchView('all')">📋 전체 타임라인</button>
+    <button class="view-tab" id="tab-plan" onclick="switchView('plan')">🚀 1만 루틴</button>
   </div>
 
   <div class="filter-bar" id="main-filter-bar">
@@ -391,6 +442,7 @@
     <button class="filter-chip" data-cat="sponsorship" onclick="setCategoryFilter('sponsorship')">🎁 협찬</button>
     <button class="filter-chip" data-cat="family" onclick="setCategoryFilter('family')">👨‍👩‍👧‍👦 가족</button>
     <button class="filter-chip" data-cat="insta" onclick="setCategoryFilter('insta')">📱 인스타</button>
+    <button class="filter-chip" data-cat="story" onclick="setCategoryFilter('story')">💬 스토리</button>
     <button class="filter-chip" data-cat="blog" onclick="setCategoryFilter('blog')">✍️ 블로그</button>
     <button class="filter-chip" data-cat="ohou" onclick="setCategoryFilter('ohou')">🏠 오늘의집</button>
     <button class="filter-chip" data-cat="admin" onclick="setCategoryFilter('admin')">📌 행정</button>
@@ -483,6 +535,65 @@
     <div class="event-list" id="all-event-list"></div>
   </div>
 
+  <!-- View 4: 1만 달성 루틴 -->
+  <div id="view-plan" style="display: none;">
+    <div class="plan-hero">
+      <div class="plan-hero-title">🚀 1만 달성 + 수익화 루틴</div>
+      <div class="plan-hero-sub">현재 ~5,145명 → 10,000명 · 1만까지 성장 80 : 수익 20</div>
+    </div>
+
+    <div class="section-card plan-card">
+      <div class="plan-card-title">📈 밤 9시 1일 1업로드 · 주간 비율</div>
+      <div class="ratio-row">
+        <div class="ratio-pill reel"><b>릴스 4</b><span>유입 · 10만+ 목표</span></div>
+        <div class="ratio-pill carousel"><b>캐러셀 2</b><span>저장 · 상세 설명</span></div>
+        <div class="ratio-pill daily"><b>일상사진 1</b><span>계정 무드</span></div>
+      </div>
+      <div class="plan-note">빈 밤 9시 슬롯에는 주간 비율에 맞춘 슬롯 가이드 카드를 넣어 뒀어요. 캘린더에서 ✏️ 수정으로 주제만 바꿔 쓰면 돼요.</div>
+      <div class="plan-week" id="plan-week-ratio"></div>
+    </div>
+
+    <div class="section-card plan-card">
+      <div class="plan-card-title">💬 스토리 루틴 <span class="plan-badge">주 3회 · 화/목/토</span></div>
+      <div class="story-rule-list">
+        <div class="story-rule"><span class="story-day tue">화</span><div><b>찐팬 소통</b><p>투표·질문 스티커로 가볍게 누를 수 있는 육아·책육아·살림 공감 질문 1컷</p></div></div>
+        <div class="story-rule"><span class="story-day thu">목</span><div><b>제휴 링크 상시 파이프라인</b><p>인포크링크 · 오늘의집 큐레이터 · @yul.select 중 실사용 1개 + 2줄 후기 + 링크 스티커 (공구 주간에는 공구 실사용 후기)</p></div></div>
+        <div class="story-rule"><span class="story-day sat">토</span><div><b>이번 주 베스트 · 나눔/공구 예고</b><p>반응 좋았던 릴스·도안 나눔 또는 다음 공구 예고 리마인드 1컷 (12/19는 마이키즈 D-1 예고부터)</p></div></div>
+      </div>
+      <div class="plan-week" id="plan-week-story"></div>
+    </div>
+
+    <div class="section-card plan-card">
+      <div class="plan-card-title">🎁 격주 무료 나눔 + 자동 DM</div>
+      <div class="mini-timeline">
+        <div class="mini-tl-item"><span class="mini-tl-date">12/21 (월)</span><span>동그리 생활계획표 3탭</span></div>
+        <div class="mini-tl-item"><span class="mini-tl-date">1/5 (화)</span><span>36개월 전 첫 영어노출 놀이팩</span></div>
+        <div class="mini-tl-item"><span class="mini-tl-date">1/12 (화)</span><span>잠자리 생활영어 표현 10개</span></div>
+      </div>
+      <div class="plan-note">밤 9시 고정 · 댓글 키워드 1개 → 자동 DM 나눔으로 비팔로워 유입·팔로우 전환을 키워요.</div>
+    </div>
+
+    <div class="section-card plan-card">
+      <div class="plan-card-title">🛒 월 2건 정예 공구</div>
+      <div class="mini-timeline">
+        <div class="mini-tl-item"><span class="mini-tl-date">12/20~31</span><span>마이키즈 5차 (단종 전 음료)</span></div>
+        <div class="mini-tl-item"><span class="mini-tl-date">1/11~15</span><span>마인크레프트 자석블럭 1차</span></div>
+        <div class="mini-tl-item"><span class="mini-tl-date">1/19~21</span><span>갈아만든 배도라지 1차</span></div>
+        <div class="mini-tl-item"><span class="mini-tl-date">2/15~19</span><span>토리 방향제 (협의중)</span></div>
+      </div>
+      <div class="plan-note">공구는 월 2건 이내로 정예화 · 체험단은 계정 톤에 맞는 것만 선별해요.</div>
+    </div>
+
+    <div class="section-card plan-card">
+      <div class="plan-card-title">🏁 2월 ~ 1만 달성 마일스톤</div>
+      <div class="milestone-list">
+        <div class="milestone"><span class="ms-tag">1월</span><div><b>유료 릴스 · 10만+ 포트폴리오</b><p>10만+ 릴스 2~3편 확보 · 반응 좋은 릴스만 일 3~5천 원 소액 부스팅('프로필 방문' 목표)</p></div></div>
+        <div class="milestone"><span class="ms-tag">2월</span><div><b>1만 달성 구간 · 디지털 상품 베타</b><p>유료 릴스 협업 전환(무상 협찬 최소화) · 무료 나눔 반응 1위 주제로 첫 소액 디지털 상품 베타 기획</p></div></div>
+        <div class="milestone"><span class="ms-tag">1만 달성 시</span><div><b>미디어킷 + 첫 디지털 상품 오픈</b><p>미디어킷(단가표) 세팅 완료 · 공구·유료광고·제휴·디지털상품 4축 수익화 완성</p></div></div>
+      </div>
+    </div>
+  </div>
+
   <div class="footer-prompt-box">
     <div class="footer-prompt-text">
       삼성 캘린더에도 등록된 확정 공구는 갤럭시 위젯으로 상시 볼 수 있어요.
@@ -523,6 +634,7 @@
               <option value="sponsorship">🎁 협찬</option>
               <option value="family">👨‍👩‍👧‍👦 가족</option>
               <option value="insta">📱 인스타</option>
+              <option value="story">💬 스토리</option>
               <option value="blog">✍️ 블로그</option>
               <option value="ohou">🏠 오늘의집</option>
               <option value="admin">📌 행정·기타</option>
@@ -874,17 +986,17 @@
     "brand": "",
     "category": "insta",
     "categoryName": "인스타",
-    "status": "planned",
-    "statusName": "기획완료",
-    "startDate": "2026-12-18",
-    "endDate": "2026-12-18",
+    "status": "confirmed",
+    "statusName": "제작완료",
+    "startDate": "2026-12-30",
+    "endDate": "2026-12-30",
     "time": "21:00",
     "productProvide": "",
     "feeDesc": "",
     "amount": null,
     "taxApply": false,
     "settlementDue": "",
-    "memo": "후킹: \"책 안 보던 아이, 책장부터 바꿨어요\" | 저장: 높이·앞표지·앉을 자리 체크리스트 | CTA: 저장 | 입원실 가능(기존 사진)."
+    "memo": "6장 캐러셀+캡션 제작 완료(12/18 → 12/30으로 이동, 12/17 7가지 릴스와 주제 겹침 방지). 후킹: \"책 안 보던 아이, 책장부터 바꿨어요\" | 저장: 높이·앞표지·앉을 자리 체크리스트."
   },
   {
     "id": "pdf-11-bedtime-eng",
@@ -977,6 +1089,24 @@
     "memo": "후킹: \"29개월이랑 카페 가면 이 3개는 꼭 챙겨요\" | 저장: 실제 쓰는 아이템 목록 | CTA: 저장 | 외출 컷."
   },
   {
+    "id": "reel-dec18-morning-vlog",
+    "title": "🐣 릴스: 29개월 미니율의 등원 준비 브이로그",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "done",
+    "statusName": "발행완료",
+    "startDate": "2026-12-18",
+    "endDate": "2026-12-18",
+    "time": "19:30",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "시간대별 등원 일상 브이로그 릴스 (12/18 업로드 완료)."
+  },
+  {
     "id": "pdf-5-declutter3",
     "title": "🧺 캐러셀: 살림 서툰 맥시멀리스트의 비우기 기준 3",
     "brand": "",
@@ -986,13 +1116,13 @@
     "statusName": "기획완료",
     "startDate": "2026-12-26",
     "endDate": "2026-12-26",
-    "time": "20:00",
+    "time": "21:00",
     "productProvide": "",
     "feeDesc": "",
     "amount": null,
     "taxApply": false,
     "settlementDue": "",
-    "memo": "후킹: \"10년차 주부인데 살림은 서툴러요\" | 저장: 버릴지 말지 판단 기준 리스트 | CTA: 저장 | 기존 사진."
+    "memo": "12/18(금) 등원 브이로그 릴스가 먼저 발행돼 12/26(토) 21:00으로 복귀(기존 사진). 후킹: \"10년차 주부인데 살림은 서툴러요\" | 저장: 버릴지 말지 판단 기준 3가지 | CTA: 저장."
   },
   {
     "id": "pdf-10-clothes10",
@@ -1056,15 +1186,15 @@
     "categoryName": "인스타",
     "status": "confirmed",
     "statusName": "확정",
-    "startDate": "2026-12-19",
-    "endDate": "2026-12-20",
-    "time": "종일",
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-21",
+    "time": "21:00",
     "productProvide": "",
     "feeDesc": "",
     "amount": null,
     "taxApply": false,
     "settlementDue": "",
-    "memo": "하루·학교 시간표·주간 계획표 3탭 웹앱 배포 완료본. 인스타 나눔."
+    "memo": "하루·학교 시간표·주간 계획표 3탭 웹앱 배포 완료본. 격주 무료 나눔 + 자동 DM 1회차 — 12/21(월) 밤 9시 고정, 댓글 키워드 1개 → 자동 DM 나눔."
   },
   {
     "id": "reel-book-roadmap",
@@ -1551,13 +1681,909 @@
     "taxApply": false,
     "settlementDue": "",
     "memo": "후킹: \"예비 초1 키즈폰 사기 전에, 입학 전 이것부터 연습해 보세요\" | 내용: ① 등교길 같이 걷기 ② 돌발 상황 시 선생님께 알리기 ③ 하교 후 약속 장소 고정 ④ 일정 변경 시 행동 약속 (블로그 동시 발행 추천) | CTA: 키즈폰 바로 사시나요, 고민 중이신가요?"
+  },
+  {
+    "id": "story-2026-12-19",
+    "title": "💬 스토리: 마이키즈 5차 D-1 예고",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-19",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 첫 회차. 내일(12/20) 오픈하는 마이키즈 5차 공구 D-1 예고 1컷부터 시작 — 카운트다운·'내일 오픈' 문구 + 인포크링크 스티커. 이후 매주 토요일은 이번 주 베스트·나눔/공구 예고 리마인드."
+  },
+  {
+    "id": "story-2026-12-22",
+    "title": "💬 스토리: 찐팬 소통 투표·질문",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2026-12-22",
+    "endDate": "2026-12-22",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "화요일 스토리 루틴 · 찐팬 소통 — 크리스마스 준비·연말 살림 공감 질문 1컷 + 투표/질문 스티커로 디엠·반응 모으기."
+  },
+  {
+    "id": "story-2026-12-24",
+    "title": "💬 스토리: 마이키즈 공구 실사용 후기",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-24",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "목요일 스토리 루틴 · 제휴 링크 상시 파이프라인. 마이키즈 5차 공구 주간(12/20~31)이라 오늘은 공구 실사용 후기로 대체 — 사진+2줄 후기+인포크링크 스티커."
+  },
+  {
+    "id": "story-2026-12-26",
+    "title": "💬 스토리: 이번 주 베스트·마이키즈 리마인드",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2026-12-26",
+    "endDate": "2026-12-26",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 이번 주 반응 좋았던 릴스·캐러셀 1컷 + 마이키즈 공구(12/31 마감) 리마인드 + 1/5 놀이팩 나눔 예고."
+  },
+  {
+    "id": "story-2026-12-29",
+    "title": "💬 스토리: 찐팬 소통 투표·질문",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2026-12-29",
+    "endDate": "2026-12-29",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "화요일 스토리 루틴 · 찐팬 소통 — 겨울방학·연말 공감 질문 1컷 + 투표/질문 스티커로 디엠·반응 모으기."
+  },
+  {
+    "id": "story-2026-12-31",
+    "title": "💬 스토리: 마이키즈 마감 실사용 후기",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2026-12-31",
+    "endDate": "2026-12-31",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "목요일 스토리 루틴 · 제휴 파이프라인 → 마이키즈 공구 주간(12/20~31)이라 공구 실사용 후기로 대체. 오늘 24시 마감 리마인드 + 인포크링크 스티커."
+  },
+  {
+    "id": "story-2027-01-02",
+    "title": "💬 스토리: 이번 주 베스트·놀이팩 예고",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-02",
+    "endDate": "2027-01-02",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 이번 주 베스트 + 1/5(화) 밤 9시 격주 무료 나눔 '첫 영어노출 놀이팩' D-3 예고 1컷."
+  },
+  {
+    "id": "story-2027-01-05",
+    "title": "💬 스토리: 찐팬 소통 투표·질문",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-05",
+    "endDate": "2027-01-05",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "화요일 스토리 루틴 · 찐팬 소통 — 오늘 밤 9시 '놀이팩' 무료 나눔과 함께 가벼운 질문·투표 스티커로 반응 모으기."
+  },
+  {
+    "id": "story-2027-01-07",
+    "title": "💬 스토리: 제휴 링크 추천템 1개",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-07",
+    "endDate": "2027-01-07",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "목요일 스토리 루틴 · 제휴 링크 상시 파이프라인 — 인포크링크(link.inpock.co.kr/twoai)·오늘의집 큐레이터·@yul.select 쿠팡 파트너스 중 실사용 1개 + 사진·2줄 후기·링크 스티커."
+  },
+  {
+    "id": "story-2027-01-09",
+    "title": "💬 스토리: 이번 주 베스트·자석블럭 예고",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-09",
+    "endDate": "2027-01-09",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 이번 주 베스트 + 1/11(월) 마인크레프트 자석블럭 1차 공구 D-2 예고 + 1/12 잠자리 영어표현 나눔 예고."
+  },
+  {
+    "id": "story-2027-01-12",
+    "title": "💬 스토리: 찐팬 소통 투표·질문",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-12",
+    "endDate": "2027-01-12",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "화요일 스토리 루틴 · 찐팬 소통 — 오늘 밤 9시 '잠자리 생활영어 표현 10개' 나눔과 함께 질문·투표 스티커로 반응 모으기."
+  },
+  {
+    "id": "story-2027-01-14",
+    "title": "💬 스토리: 자석블럭 공구 실사용 후기",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-14",
+    "endDate": "2027-01-14",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "목요일 스토리 루틴 · 제휴 파이프라인. 마인크레프트 자석블럭 공구 주간(1/11~15)이라 공구 실사용 후기로 대체 — 사진+2줄 후기+링크 스티커."
+  },
+  {
+    "id": "story-2027-01-16",
+    "title": "💬 스토리: 이번 주 베스트·배도라지 예고",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-16",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 이번 주 베스트 + 1/19(화) 10:00 배도라지 1차 공구 오픈 예고 1컷."
+  },
+  {
+    "id": "story-2027-01-19",
+    "title": "💬 스토리: 찐팬 소통 투표·질문",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-19",
+    "endDate": "2027-01-19",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "화요일 스토리 루틴 · 찐팬 소통 — 배도라지 공구 오픈날(10:00), 가벼운 질문·투표 스티커 + 공구 질문 답변 모으기."
+  },
+  {
+    "id": "story-2027-01-21",
+    "title": "💬 스토리: 배도라지 공구 실사용 후기",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-21",
+    "endDate": "2027-01-21",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "목요일 스토리 루틴 · 제휴 파이프라인. 배도라지 공구 주간(1/19~21)이라 공구 실사용 후기로 대체. 오늘 24시 마감 리마인드 + 링크 스티커."
+  },
+  {
+    "id": "story-2027-01-23",
+    "title": "💬 스토리: 이번 주 베스트·다음 주 예고",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-23",
+    "endDate": "2027-01-23",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 이번 주 반응 좋았던 릴스·캐러셀 + 다음 주 콘텐츠·공구 예고 1컷."
+  },
+  {
+    "id": "story-2027-01-26",
+    "title": "💬 스토리: 찐팬 소통 투표·질문",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-26",
+    "endDate": "2027-01-26",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "화요일 스토리 루틴 · 찐팬 소통 — 육아·책육아 공감 질문 1컷 + 투표/질문 스티커."
+  },
+  {
+    "id": "story-2027-01-28",
+    "title": "💬 스토리: 제휴 링크 추천템 1개",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-28",
+    "endDate": "2027-01-28",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "목요일 스토리 루틴 · 제휴 링크 상시 파이프라인 — 인포크링크·오늘의집 큐레이터·@yul.select 중 실사용 1개 + 사진·2줄 후기·링크 스티커."
+  },
+  {
+    "id": "story-2027-01-30",
+    "title": "💬 스토리: 이번 주 베스트·2월 토리 예고",
+    "brand": "",
+    "category": "story",
+    "categoryName": "스토리",
+    "status": "planned",
+    "statusName": "스토리 루틴",
+    "startDate": "2027-01-30",
+    "endDate": "2027-01-30",
+    "time": "스토리",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "토요일 스토리 루틴 · 이번 주 베스트 + 2월 토리 방향제 공구(2/15~19) 예고 1컷."
+  },
+  {
+    "id": "slot-2026-12-19-carousel",
+    "title": "🖼️ 캐러셀 슬롯 (저장·상세 설명)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-19",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 저장·상세 설명용 캐러셀(목록·체크리스트·비교형). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "carousel"
+  },
+  {
+    "id": "slot-2026-12-20-daily",
+    "title": "📷 일상사진 슬롯 (계정 무드)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-20",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 계정 무드용 글씨 없는 일상 사진 1장. ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "daily"
+  },
+  {
+    "id": "slot-2027-01-01-daily",
+    "title": "📷 일상사진 슬롯 (계정 무드)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-01",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 계정 무드용 글씨 없는 일상 사진 1장. ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "daily"
+  },
+  {
+    "id": "slot-2027-01-02-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-02",
+    "endDate": "2027-01-02",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-04-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-04",
+    "endDate": "2027-01-04",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-06-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-07-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-07",
+    "endDate": "2027-01-07",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-09-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-09",
+    "endDate": "2027-01-09",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-10-daily",
+    "title": "📷 일상사진 슬롯 (계정 무드)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-10",
+    "endDate": "2027-01-10",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 계정 무드용 글씨 없는 일상 사진 1장. ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "daily"
+  },
+  {
+    "id": "slot-2027-01-11-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-11",
+    "endDate": "2027-01-11",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-13-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-13",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-14-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-14",
+    "endDate": "2027-01-14",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-16-carousel",
+    "title": "🖼️ 캐러셀 슬롯 (저장·상세 설명)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-16",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 저장·상세 설명용 캐러셀(목록·체크리스트·비교형). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "carousel"
+  },
+  {
+    "id": "slot-2027-01-17-daily",
+    "title": "📷 일상사진 슬롯 (계정 무드)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-17",
+    "endDate": "2027-01-17",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 계정 무드용 글씨 없는 일상 사진 1장. ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "daily"
+  },
+  {
+    "id": "slot-2027-01-18-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-18",
+    "endDate": "2027-01-18",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-19-carousel",
+    "title": "🖼️ 캐러셀 슬롯 (저장·상세 설명)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-19",
+    "endDate": "2027-01-19",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 저장·상세 설명용 캐러셀(목록·체크리스트·비교형). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "carousel"
+  },
+  {
+    "id": "slot-2027-01-20-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-20",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-21-carousel",
+    "title": "🖼️ 캐러셀 슬롯 (저장·상세 설명)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-21",
+    "endDate": "2027-01-21",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 저장·상세 설명용 캐러셀(목록·체크리스트·비교형). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "carousel"
+  },
+  {
+    "id": "slot-2027-01-23-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-23",
+    "endDate": "2027-01-23",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-24-daily",
+    "title": "📷 일상사진 슬롯 (계정 무드)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-24",
+    "endDate": "2027-01-24",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 계정 무드용 글씨 없는 일상 사진 1장. ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "daily"
+  },
+  {
+    "id": "slot-2027-01-25-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-25",
+    "endDate": "2027-01-25",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-26-carousel",
+    "title": "🖼️ 캐러셀 슬롯 (저장·상세 설명)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-26",
+    "endDate": "2027-01-26",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 저장·상세 설명용 캐러셀(목록·체크리스트·비교형). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "carousel"
+  },
+  {
+    "id": "slot-2027-01-27-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-27",
+    "endDate": "2027-01-27",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-28-carousel",
+    "title": "🖼️ 캐러셀 슬롯 (저장·상세 설명)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-28",
+    "endDate": "2027-01-28",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 저장·상세 설명용 캐러셀(목록·체크리스트·비교형). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "carousel"
+  },
+  {
+    "id": "slot-2027-01-29-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-29",
+    "endDate": "2027-01-29",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "slot-2027-01-30-daily",
+    "title": "📷 일상사진 슬롯 (계정 무드)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-30",
+    "endDate": "2027-01-30",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 계정 무드용 글씨 없는 일상 사진 1장. ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "daily"
+  },
+  {
+    "id": "slot-2027-01-31-reel",
+    "title": "🎬 릴스 슬롯 (유입·10만+ 목표)",
+    "brand": "",
+    "category": "insta",
+    "categoryName": "인스타",
+    "status": "planned",
+    "statusName": "슬롯 가이드",
+    "startDate": "2027-01-31",
+    "endDate": "2027-01-31",
+    "time": "21:00",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "밤 9시 슬롯 가이드 · 주간 비율(릴스 4 : 캐러셀 2 : 일상 1)에 맞춘 빈 자리. 릴스는 대놓고 팔지 않고 유입·공감·팁에만 집중(10만+ 목표). ✏️ 수정으로 주제만 바꿔 주세요.",
+    "slotType": "reel"
+  },
+  {
+    "id": "milestone-jan-10k",
+    "title": "🚀 1월 마일스톤: 유료 릴스·10만+ 포트폴리오",
+    "brand": "",
+    "category": "admin",
+    "categoryName": "행정",
+    "status": "planned",
+    "statusName": "마일스톤",
+    "startDate": "2027-01-04",
+    "endDate": "2027-01-04",
+    "time": "월간 목표",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "10만+ 릴스 2~3편 확보 목표 · 반응 좋은 릴스만 일 3~5천 원 소액 부스팅('프로필 방문' 목표) · 1월부터 유료 릴스 협업 위주로 전환."
+  },
+  {
+    "id": "milestone-feb-10k",
+    "title": "🏁 2월 마일스톤: 1만 달성·미디어킷·첫 디지털 상품",
+    "brand": "",
+    "category": "admin",
+    "categoryName": "행정",
+    "status": "planned",
+    "statusName": "마일스톤",
+    "startDate": "2027-02-01",
+    "endDate": "2027-02-01",
+    "time": "월간 목표",
+    "productProvide": "",
+    "feeDesc": "",
+    "amount": null,
+    "taxApply": false,
+    "settlementDue": "",
+    "memo": "7.5천→1만 구간: 유료 릴스 협업 본격 전환(무상 협찬 최소화) · 무료 나눔 반응 1위 주제로 첫 소액 디지털 상품(PDF/웹앱) 베타 기획. 1만 달성 시 미디어킷(단가표) 세팅 + 첫 디지털 상품 정식 오픈 → 공구·유료광고·제휴·디지털상품 4축 수익화 완성."
   }
 ];
     const STORAGE_KEY = "twoai_calendar_events_v5";
 
     let events = [];
-    let currentDate = new Date(2026, 11, 14);
-    let selectedDateStr = "2026-12-14";
+    function getTodayStr() {
+      const n = new Date();
+      return formatDate(n.getFullYear(), n.getMonth(), n.getDate());
+    }
+    const _initNow = new Date();
+    let currentDate = new Date(_initNow.getFullYear(), _initNow.getMonth(), _initNow.getDate());
+    let selectedDateStr = formatDate(_initNow.getFullYear(), _initNow.getMonth(), _initNow.getDate());
     let currentCategoryFilter = "all";
     let currentCollabTopic = "all";
     let currentView = "split";
@@ -1581,6 +2607,7 @@
       insta: { name: "📱 인스타", color: "var(--cat-insta)", bg: "var(--cat-insta-bg)" },
       blog: { name: "✍️ 블로그", color: "var(--cat-blog)", bg: "var(--cat-blog-bg)" },
       ohou: { name: "🏠 오늘의집", color: "var(--cat-ohou)", bg: "var(--cat-ohou-bg)" },
+      story: { name: "💬 스토리", color: "var(--cat-story)", bg: "var(--cat-story-bg)" },
       content: { name: "📱 콘텐츠", color: "var(--cat-content)", bg: "var(--cat-content-bg)" },
       admin: { name: "📌 행정", color: "var(--cat-admin)", bg: "var(--cat-admin-bg)" }
     };
@@ -1620,18 +2647,43 @@
       } catch (e) {}
     }
 
+    // 기본 일정에 남긴 사용자 변경(체크·상태·수정)만 키별로 보관해
+    // 새 기본 일정이 추가돼도 사용자가 만진 값은 유지되게 한다.
+    const OVERRIDE_KEY = 'twoai_event_overrides_v1';
+    const DEFAULT_ID_SET = new Set(DEFAULT_EVENTS.map(d => d.id));
+
+    function getOverrides() {
+      try {
+        const raw = localStorage.getItem(OVERRIDE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+
+    function setOverride(id, patch) {
+      if (!DEFAULT_ID_SET.has(id)) return;
+      try {
+        const all = getOverrides();
+        all[id] = Object.assign({}, all[id] || {}, patch);
+        localStorage.setItem(OVERRIDE_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+
     function loadEvents() {
       try {
         const deleted = getDeletedIds();
+        const overrides = getOverrides();
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
-          const defaultIds = new Set(DEFAULT_EVENTS.map(d => d.id));
+          const defaultIds = DEFAULT_ID_SET;
           const customEvents = parsed.filter(ev => ev && ev.id && !defaultIds.has(ev.id) && !deleted.has(ev.id));
-          events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id)).map(d => ({ ...d })).concat(customEvents);
+          events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id))
+            .map(d => Object.assign({}, d, overrides[d.id] || {}))
+            .concat(customEvents);
           saveEvents();
         } else {
-          events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id)).map(d => ({ ...d }));
+          events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id))
+            .map(d => Object.assign({}, d, overrides[d.id] || {}));
           saveEvents();
         }
       } catch (e) {
@@ -1651,7 +2703,8 @@
       document.getElementById('view-split').style.display = view === 'split' ? '' : 'none';
       document.getElementById('view-collab').style.display = view === 'collab' ? 'block' : 'none';
       document.getElementById('view-all').style.display = view === 'all' ? 'block' : 'none';
-      document.getElementById('main-filter-bar').style.display = view === 'collab' ? 'none' : 'flex';
+      document.getElementById('view-plan').style.display = view === 'plan' ? 'block' : 'none';
+      document.getElementById('main-filter-bar').style.display = (view === 'collab' || view === 'plan') ? 'none' : 'flex';
 
       if (view === 'split') {
         renderCalendar();
@@ -1660,6 +2713,8 @@
         renderCollabBoard();
       } else if (view === 'all') {
         renderAllTimeline();
+      } else if (view === 'plan') {
+        renderPlan();
       }
     }
 
@@ -1702,8 +2757,9 @@
     }
 
     function goToday() {
-      currentDate = new Date(2026, 11, 14);
-      selectedDateStr = "2026-12-14";
+      const n = new Date();
+      currentDate = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      selectedDateStr = getTodayStr();
       renderCalendar();
       renderAgenda();
     }
@@ -1749,7 +2805,7 @@
       const dow = dt.getDay();
       if (dow === 0) cell.classList.add('sunday');
       if (dow === 6) cell.classList.add('saturday');
-      if (dateStr === "2026-12-14") cell.classList.add('today');
+      if (dateStr === getTodayStr()) cell.classList.add('today');
       if (dateStr === selectedDateStr) cell.classList.add('selected');
 
       cell.onclick = () => {
@@ -1816,16 +2872,18 @@
       } else {
         ev.completed = !ev.completed;
       }
+      setOverride(id, { completedDates: ev.completedDates, completed: !!ev.completed });
       saveEvents();
       if (currentView === 'split') { renderAgenda(); renderCalendar(); }
       else if (currentView === 'all') { renderAllTimeline(); }
+      else if (currentView === 'plan') { renderPlan(); }
     }
 
     function renderAgenda() {
       const dt = parseDate(selectedDateStr);
       const wk = ['일', '월', '화', '수', '목', '금', '토'];
       document.getElementById('agenda-date-title').textContent = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${wk[dt.getDay()]})`;
-      document.getElementById('agenda-today-tag').style.display = selectedDateStr === "2026-12-14" ? 'inline-block' : 'none';
+      document.getElementById('agenda-today-tag').style.display = selectedDateStr === getTodayStr() ? 'inline-block' : 'none';
 
       const matching = events.filter(ev => {
         if (currentCategoryFilter !== 'all' && ev.category !== currentCategoryFilter) return false;
@@ -2048,10 +3106,12 @@
       if (ev) {
         ev.status = newStatus;
         ev.statusName = (STATUS_MAP[newStatus] || {}).name || newStatus;
+        setOverride(id, { status: ev.status, statusName: ev.statusName });
         saveEvents();
         if (currentView === 'split') { renderAgenda(); renderCalendar(); }
         else if (currentView === 'collab') { renderCollabBoard(); }
-        else { renderAllTimeline(); }
+        else if (currentView === 'all') { renderAllTimeline(); }
+        else if (currentView === 'plan') { renderPlan(); }
       }
     }
 
@@ -2062,7 +3122,8 @@
         saveEvents();
         if (currentView === 'split') { renderCalendar(); renderAgenda(); }
         else if (currentView === 'collab') { renderCollabBoard(); }
-        else { renderAllTimeline(); }
+        else if (currentView === 'all') { renderAllTimeline(); }
+        else if (currentView === 'plan') { renderPlan(); }
       } else {
         btn.dataset.confirm = "true";
         btn.textContent = "정말 삭제?";
@@ -2162,11 +3223,16 @@
       if (idx >= 0) events[idx] = evData;
       else events.push(evData);
 
+      setOverride(id, {
+        title, category, categoryName: evData.categoryName, status, statusName: evData.statusName,
+        startDate, endDate, time, brand, productProvide, amount, feeDesc, taxApply, memo
+      });
       saveEvents();
       closeModal();
       if (currentView === 'split') { renderCalendar(); renderAgenda(); }
       else if (currentView === 'collab') { renderCollabBoard(); }
-      else { renderAllTimeline(); }
+      else if (currentView === 'all') { renderAllTimeline(); }
+      else if (currentView === 'plan') { renderPlan(); }
     }
 
     function escapeHtml(str) {
@@ -2174,9 +3240,59 @@
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function mondayOfWeek(dt) {
+      const x = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const dow = (x.getDay() + 6) % 7;
+      x.setDate(x.getDate() - dow);
+      return x;
+    }
+
+    function renderPlan() {
+      const now = new Date();
+      const mon = mondayOfWeek(now);
+      const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+      const monStr = formatDate(mon.getFullYear(), mon.getMonth(), mon.getDate());
+      const sunStr = formatDate(sun.getFullYear(), sun.getMonth(), sun.getDate());
+      const wkNames = ['월', '화', '수', '목', '금', '토', '일'];
+      const today = getTodayStr();
+
+      const feed = events.filter(ev => ev.category === 'insta' && ev.startDate >= monStr && ev.startDate <= sunStr)
+        .sort((a, b) => (a.startDate + ' ' + (a.time || '')).localeCompare(b.startDate + ' ' + (b.time || '')));
+
+      let ratioRows = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        const ds = formatDate(d.getFullYear(), d.getMonth(), d.getDate());
+        const dayEvs = feed.filter(ev => isEventOnDate(ev, ds));
+        const titles = dayEvs.length
+          ? dayEvs.map(ev => `<span class="week-slot-title${ev.slotType ? ' guide' : ''}">${escapeHtml(ev.title)}</span>`).join('')
+          : '<span class="week-slot-empty">빈 슬롯</span>';
+        ratioRows += `<div class="week-slot-row${ds === today ? ' today' : ''}"><span class="week-slot-day">${wkNames[i]} ${d.getMonth() + 1}/${d.getDate()}</span><div class="week-slot-events">${titles}</div></div>`;
+      }
+      const ratioBox = document.getElementById('plan-week-ratio');
+      if (ratioBox) ratioBox.innerHTML = `<div class="plan-week-title">이번 주 밤 9시 슬롯 · ${mon.getMonth() + 1}/${mon.getDate()} ~ ${sun.getMonth() + 1}/${sun.getDate()}</div>${ratioRows}`;
+
+      const story = events.filter(ev => ev.category === 'story' && ev.startDate >= monStr && ev.startDate <= sunStr)
+        .sort((a, b) => a.startDate.localeCompare(b.startDate));
+      const storyBox = document.getElementById('plan-week-story');
+      if (storyBox) {
+        if (story.length === 0) {
+          storyBox.innerHTML = '<div class="plan-week-title">이번 주 스토리 루틴</div><div class="week-slot-empty">이번 주 등록된 스토리 루틴이 없어요.</div>';
+        } else {
+          storyBox.innerHTML = '<div class="plan-week-title">이번 주 스토리 루틴</div>' + story.map(ev => {
+            const done = isCompletedOnDate(ev, ev.startDate);
+            const dt = parseDate(ev.startDate);
+            const label = `${dt.getMonth() + 1}/${dt.getDate()} (${wkNames[(dt.getDay() + 6) % 7]})`;
+            return `<div class="story-week-row"><span class="story-week-date">${label}</span><span class="story-week-title${done ? ' done' : ''}">${escapeHtml(ev.title)}</span><button type="button" class="check-btn ${done ? 'checked' : ''}" onclick="toggleCheckEvent('${ev.id}', '${ev.startDate}')">${done ? '✓' : ''}</button></div>`;
+          }).join('');
+        }
+      }
+    }
+
     loadEvents();
     renderCalendar();
     renderAgenda();
+    renderPlan();
   </script>
 </body>
 </html>
