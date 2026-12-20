@@ -2791,6 +2791,8 @@
     // 새 기본 일정이 추가돼도 사용자가 만진 값은 유지되게 한다.
     const OVERRIDE_KEY = 'twoai_event_overrides_v1';
     const DEFAULT_ID_SET = new Set(DEFAULT_EVENTS.map(d => d.id));
+    // 기본 일정에서 뺀 항목 — 예전 저장 목록에 남아 있어도 다시 살아나지 않게 한다.
+    const RETIRED_DEFAULT_IDS = new Set(['pdf-6-kitchen', 'insta-santa-hologram-reel', 'slot-2027-01-26-carousel']);
 
     function getOverrides() {
       try {
@@ -2816,7 +2818,7 @@
         if (stored) {
           const parsed = JSON.parse(stored);
           const defaultIds = DEFAULT_ID_SET;
-          const customEvents = parsed.filter(ev => ev && ev.id && !defaultIds.has(ev.id) && !deleted.has(ev.id));
+          const customEvents = parsed.filter(ev => ev && ev.id && !defaultIds.has(ev.id) && !deleted.has(ev.id) && !RETIRED_DEFAULT_IDS.has(ev.id));
           events = DEFAULT_EVENTS.filter(d => !deleted.has(d.id))
             .map(d => Object.assign({}, d, overrides[d.id] || {}))
             .concat(customEvents);
